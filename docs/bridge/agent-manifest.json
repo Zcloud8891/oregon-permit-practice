@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "permit_coach"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

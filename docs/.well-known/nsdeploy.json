@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "permit_coach",
+      "front_man": "permit_coach",
+      "aliases": [
+        "permit_coach"
+      ],
+      "url": "permit_coach"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

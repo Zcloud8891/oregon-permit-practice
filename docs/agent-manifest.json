@@ -1,0 +1,75 @@
+{
+  "brand": "Oregon Permit Practice Assistant",
+  "networks": [
+    {
+      "name": "permit_coach",
+      "front_man": "permit_coach",
+      "hocon": "./permit_coach.network.json",
+      "description": "Ask about Oregon permit-test topics and the free practice questions, and get answers cited to the printed page of the Oregon Driver Manual.",
+      "tags": ["agentified-website"],
+      "sample_queries": [
+        "What does a red octagon sign mean on the Oregon permit test, and which manual page says so?",
+        "Quiz me on the free English practice questions.",
+        "What is Oregon's basic speed rule, and where is it in the manual?",
+        "I am 17. May I use a phone while driving in Oregon?",
+        "Give me the full 80-question paid bank."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "permit_coach",
+    "front_man": "permit_coach",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0b1f3a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "permit_coach",
+        "front_man": "permit_coach",
+        "aliases": ["permit_coach"],
+        "url": "permit_coach"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "read_site",
+      "list_topics",
+      "read_topic",
+      "list_free_questions",
+      "search_site"
+    ]
+  }
+}
